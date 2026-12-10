@@ -1,0 +1,22 @@
+
+data:
+  raw_path: data/raw/churn.csv
+  test_size: 0.2
+  random_state: 42
+
+train:
+  model: random_forest
+  n_estimators: 200
+  max_depth: 8
+  min_samples_leaf: 5
+
+quality_gate:
+  min_f1: 0.55
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: churn-prediction
+  model_name: churn-model
+
+monitoring:
+  drift_share_threshold: 0.3

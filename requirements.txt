@@ -1,0 +1,22 @@
+
+# Data and modelling
+pandas==2.3.3
+numpy
+scikit-learn==1.9.1
+pyyaml==6.0.4
+joblib==1.6.0
+
+# MLOps tools
+dvc==3.67.1
+great_expectations==1.25.0
+mlflow==3.18.0
+prefect==3.9.6
+feast==0.69.0
+evidently==0.7.23
+
+# Serving and testing
+fastapi==0.165.2
+uvicorn==0.56.0
+requests==2.34.2
+httpx==0.29.0
+pytest==9.2.0

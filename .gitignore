@@ -1,7 +1,22 @@
 
+# Python
 .venv/
-venv/
 __pycache__/
 *.pyc
-.ipynb_checkpoints/
-.env
+.pytest_cache/
+
+# MLflow
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Generated files
+reports/drift_report.html
+data/incoming/
+feature_repo/data/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
