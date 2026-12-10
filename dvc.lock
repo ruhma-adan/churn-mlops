@@ -1,0 +1,26 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/churn.csv
+      hash: md5
+      md5: dd10c401f2f98578a5266a3d9b82fac8
+      size: 268259
+    - path: src/prepare.py
+      hash: md5
+      md5: 47b5a5fc3f31f313dd63958de47cac22
+      size: 818
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: adab8c4658a84b2257f4db53d27383f7
+      size: 53640
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 36c6909bed42d41fee8ca5354e8c5afc
+      size: 214744

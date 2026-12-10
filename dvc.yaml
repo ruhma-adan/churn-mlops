@@ -1,0 +1,13 @@
+
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/raw/churn.csv
+      - src/prepare.py
+    params:
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
