@@ -1,0 +1,58 @@
+
+name: churn_customers
+version: 1
+owner: data-engineering
+
+columns:
+  customer_id:
+    type: int
+    nullable: false
+    unique: true
+
+  gender:
+    type: str
+    nullable: false
+    allowed: ["Male", "Female"]
+
+  senior_citizen:
+    type: int
+    nullable: false
+    allowed: [0, 1]
+
+  tenure_months:
+    type: int
+    nullable: false
+    min: 0
+    max: 72
+
+  contract:
+    type: str
+    nullable: false
+    allowed: ["Month-to-month", "One year", "Two year"]
+
+  internet_service:
+    type: str
+    nullable: false
+    allowed: ["DSL", "Fiber optic", "No"]
+
+  support_calls:
+    type: int
+    nullable: false
+    min: 0
+    max: 20
+
+  monthly_charges:
+    type: float
+    nullable: false
+    min: 0
+    max: 200
+
+  total_charges:
+    type: float
+    nullable: false
+    min: 0
+
+  churn:
+    type: int
+    nullable: false
+    allowed: [0, 1]
