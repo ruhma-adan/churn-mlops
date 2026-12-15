@@ -1,3 +1,14 @@
 data:
   test_size: 0.2
   random_state: 42
+
+train:
+  model: random_forest
+  n_estimators: 100
+  max_depth: 4
+  min_samples_leaf: 2
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: churn-prediction
+  model_name: churn-model

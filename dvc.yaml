@@ -1,4 +1,3 @@
-
 stages:
   validate:
     cmd: python -m src.validate data/raw/churn.csv
@@ -22,3 +21,18 @@ stages:
     outs:
       - data/processed/train.csv
       - data/processed/test.csv
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/train.py
+    params:
+      - train
+      - mlflow
+    outs:
+      - models/model.pkl
+    metrics:
+      - reports/metrics.json:
+          cache: false

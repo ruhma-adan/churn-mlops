@@ -48,3 +48,38 @@ stages:
       hash: md5
       md5: 4c0e620ac35937fc1483095d2ff3ae18
       size: 139
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: adab8c4658a84b2257f4db53d27383f7
+      size: 53640
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 36c6909bed42d41fee8ca5354e8c5afc
+      size: 214744
+    - path: src/train.py
+      hash: md5
+      md5: 2e97a0bedda131b5870c531163d5438c
+      size: 3918
+    params:
+      params.yaml:
+        mlflow:
+          tracking_uri: sqlite:///mlflow.db
+          experiment: churn-prediction
+          model_name: churn-model
+        train:
+          model: random_forest
+          n_estimators: 100
+          max_depth: 4
+          min_samples_leaf: 2
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 69a145cfa73738dddc3a4fd6432cf658
+      size: 323106
+    - path: reports/metrics.json
+      hash: md5
+      md5: 8b52aa660aac0299d39ff3baebabde8a
+      size: 108
